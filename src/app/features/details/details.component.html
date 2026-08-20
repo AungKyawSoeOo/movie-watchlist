@@ -1,0 +1,128 @@
+<div class="details-container">
+  @if (detailsFacade.loading$ | async) {
+    <div class="loading-state">
+      <nz-spin nzSize="large" nzTip="Loading movie details..."></nz-spin>
+    </div>
+  }
+
+  @if ((detailsFacade.loading$ | async) === false &&
+       (detailsFacade.error$ | async) === null &&
+       (detailsFacade.movie$ | async); as movie) {
+    <div class="details-card">
+      <div
+        class="backdrop-banner"
+        [style.backgroundImage]="movie.backdropPath ? 'url(' + movie.backdropPath + ')' : ''"
+      >
+        <div class="backdrop-overlay"></div>
+      </div>
+
+      <div class="info-content">
+        <div nz-row [nzGutter]="[32, 24]">
+          <div nz-col nzXs="24" nzMd="8" nzLg="6" class="poster-col">
+            <div class="poster-wrapper">
+              @if (movie.posterPath) {
+                <img [src]="movie.posterPath" [alt]="movie.title" class="details-poster" />
+              } @else {
+                <div class="poster-placeholder">
+                  <p>No Poster Available</p>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div nz-col nzXs="24" nzMd="16" nzLg="18" class="details-text-col">
+            <div class="header-action-row">
+              <h1 class="movie-title">{{ movie.title }}</h1>
+
+              <button
+                nz-button
+                [nzType]="(isWatchlisted$ | async) ? 'primary' : 'default'"
+                (click)="onToggleWatchlist(movie)"
+                class="watchlist-btn"
+                id="toggle-watchlist-button"
+              >
+                @if (isWatchlisted$ | async) {
+                  <nz-icon nzType="check" nzTheme="outline" /> In Watchlist
+                } @else {
+                  <nz-icon nzType="plus" nzTheme="outline" /> Add to Watchlist
+                }
+              </button>
+            </div>
+
+            <div class="meta-tags">
+              <span class="meta-year">{{ movie.releaseYear }}</span>
+              <span class="meta-divider">|</span>
+              @if (movie.rating > 0) {
+                <div class="meta-rating">
+                  <nz-rate [ngModel]="movie.rating / 2" nzDisabled></nz-rate>
+                  <span class="rating-value">{{ movie.rating.toFixed(1) }}</span>
+                </div>
+              } @else {
+              <span class="no-rating">No rating</span>
+              }
+            </div>
+
+            <div class="genres-row">
+              @for (genre of movie.genres; track genre) {
+                <span class="genre-tag">{{ genre }}</span>
+              }
+            </div>
+
+            <div class="overview-section">
+              <h3>Overview</h3>
+              <p>{{ movie.overview ? movie.overview : 'No overview available for this movie.' }}</p>
+            </div>
+
+            @if (movie.cast && movie.cast.length > 0) {
+              <div class="cast-section">
+                <h3>Top Cast</h3>
+                <div class="cast-grid">
+                  @for (member of movie.cast; track member.id) {
+                    <div class="cast-card">
+                      <nz-avatar
+                        [nzSize]="64"
+                        [nzSrc]="member.profilePath ? member.profilePath : ''"
+                        [nzText]="member.name"
+                        class="cast-avatar"
+                      ></nz-avatar>
+                      <div class="cast-info">
+                        <span class="cast-name">{{ member.name }}</span>
+                        <span class="cast-character">{{ member.character }}</span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      @if (movie.recommendations && movie.recommendations.length > 0) {
+        <div class="recommendations-section">
+          <h2>Recommended Movies</h2>
+          <div class="carousel-container">
+            <div class="carousel-track">
+              @for (rec of movie.recommendations; track rec.id) {
+                <div class="carousel-slide">
+                  <a [routerLink]="['/movie', rec.id]" class="rec-card-link">
+                    <nz-card nzHoverable [nzBodyStyle]="{ padding: '10px' }" class="rec-card">
+                      <div class="rec-poster-container">
+                        @if (rec.posterPath) {
+                          <img [src]="rec.posterPath" [alt]="rec.title" class="rec-poster" />
+                        } @else {
+                          <div class="rec-poster-placeholder">No Poster</div>
+                        }
+                      </div>
+                      <h4 class="rec-title" [title]="rec.title">{{ rec.title }}</h4>
+                    </nz-card>
+                  </a>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

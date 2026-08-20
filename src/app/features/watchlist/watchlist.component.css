@@ -1,0 +1,168 @@
+.watchlist-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.watchlist-header {
+  margin-bottom: 32px;
+}
+
+.watchlist-header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.watchlist-header p {
+  color: #7f8c8d;
+  font-size: 15px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 16px;
+  max-width: 500px;
+  margin: 40px auto;
+  border: 1px dashed rgba(0, 0, 0, 0.1);
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.empty-state h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  color: #7f8c8d;
+  margin-bottom: 24px;
+}
+
+.browse-btn {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.results-grid {
+  margin-top: 16px;
+}
+
+.movie-card-link {
+  text-decoration: none;
+  display: block;
+}
+
+.movie-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: none;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.poster-container {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  position: relative;
+  background: #f5f6fa;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: #bdc3c7;
+}
+
+.poster-placeholder span {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.movie-info {
+  margin-top: 12px;
+}
+
+.movie-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.movie-year {
+  font-size: 13px;
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+.movie-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.movie-rating ::ng-deep .ant-rate-star {
+  margin-right: 2px !important;
+}
+
+.movie-rating ::ng-deep .ant-rate-star-first,
+.movie-rating ::ng-deep .ant-rate-star-second {
+  color: #f1c40f;
+}
+
+.rating-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e67e22;
+}
+
+.remove-btn {
+  width: 100%;
+  border-radius: 8px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+}
+
+.trash-icon {
+  margin-top: -1px;
+}

@@ -1,0 +1,66 @@
+<div class="watchlist-container">
+  <div class="watchlist-header">
+    <h1>My Watchlist</h1>
+    <p>Manage your saved movies and series here.</p>
+  </div>
+
+  <!-- Watchlist list -->
+  @if ((watchlistService.watchlist$ | async); as list) {
+    @if (list.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">
+          <nz-icon nzType="folder-open" nzTheme="outline" />
+        </div>
+        <h3>Your watchlist is empty</h3>
+        <p>Explore our library and save your favorite movies to watch later!</p>
+        <button nz-button nzType="primary" routerLink="/search" class="browse-btn">
+          Browse Movies
+        </button>
+      </div>
+    } @else {
+      <div class="results-grid">
+        <div nz-row [nzGutter]="[20, 20]">
+          @for (movie of list;  track movie.id) {
+            <div nz-col nzXs="24" nzSm="12" nzMd="8" nzLg="6">
+              <a [routerLink]="['/movie', movie.id]" class="movie-card-link">
+                <nz-card nzHoverable [nzBodyStyle]="{ padding: '16px' }" class="movie-card">
+                  <div class="poster-container">
+                    @if (movie.posterPath) {
+                      <img [src]="movie.posterPath" [alt]="movie.title" class="poster-img" />
+                    } @else {
+                      <div class="poster-placeholder">
+                        <p>No Poster</p>
+                      </div>
+                    }
+                  </div>
+                  <div class="movie-info">
+                    <h4 class="movie-title" [title]="movie.title">{{ movie.title }}</h4>
+                    <div class="movie-meta">
+                      <span class="movie-year">{{ movie.releaseYear }}</span>
+                      @if (movie.rating > 0) {
+                        <div class="movie-rating">
+                          <nz-rate [ngModel]="movie.rating / 2" nzDisabled></nz-rate>
+                          <span class="rating-value">{{ movie.rating.toFixed(1) }}</span>
+                        </div>
+                      }
+                    </div>
+
+                    <button
+                      nz-button
+                      nzType="default"
+                      nzDanger
+                      (click)="onRemove(movie.id, $event)"
+                      class="remove-btn"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </nz-card>
+              </a>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+</div>

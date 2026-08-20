@@ -1,0 +1,80 @@
+.app-layout {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.app-header {
+  position: fixed;
+  width: 100%;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 0 24px;
+  height: 64px;
+  line-height: 64px;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.nav-menu {
+  background: transparent;
+  border-bottom: none;
+  line-height: 64px;
+  height: 64px;
+}
+
+.nav-menu ::ng-deep .ant-menu-item {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.watchlist-badge ::ng-deep .ant-scroll-number {
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(255, 78, 80, 0.3);
+}
+
+.app-content {
+  margin-top: 64px;
+  padding: 24px 0;
+  flex: 1;
+}
+
+.route-wrapper {
+  min-height: calc(100vh - 180px);
+}
+
+.app-footer {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 13px;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  background: #ffffff;
+  padding: 24px;
+}

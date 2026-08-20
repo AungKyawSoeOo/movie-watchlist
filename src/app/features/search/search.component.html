@@ -1,0 +1,136 @@
+<div class="search-container">
+  <div class="filter-card">
+    <div nz-row [nzGutter]="[16, 16]" nzAlign="middle">
+      <div nz-col nzXs="24" nzMd="12">
+        <label class="control-label">Search Movies</label>
+        <nz-input-group [nzPrefix]="suffixTemplate">
+          <input
+            type="text"
+            nz-input
+            placeholder="Type a movie title..."
+            [formControl]="queryControl"
+            aria-label="Search Movies"
+            id="movie-search-input"
+          />
+        </nz-input-group>
+        <ng-template #suffixTemplate>
+          <nz-icon nzType="search" nzTheme="outline" />
+        </ng-template>
+      </div>
+
+      <div nz-col nzXs="12" nzMd="6">
+        <label class="control-label">Release Year</label>
+        <nz-select
+          [formControl]="yearControl"
+          nzPlaceHolder="All Years"
+          nzAllowClear
+          class="filter-select"
+          id="year-select"
+        >
+          <nz-option nzValue="" nzLabel="All Years"></nz-option>
+          @for (year of years; track year) {
+            <nz-option [nzValue]="year" [nzLabel]="year"></nz-option>
+          }
+        </nz-select>
+      </div>
+
+      <div nz-col nzXs="12" nzMd="6">
+        <label class="control-label">Minimum Rating</label>
+        <nz-select
+          [formControl]="ratingControl"
+          class="filter-select"
+          id="rating-select"
+        >
+          @for (r of ratings; track r.value) {
+            <nz-option [nzValue]="r.value" [nzLabel]="r.label"></nz-option>
+          }
+        </nz-select>
+      </div>
+    </div>
+  </div>
+
+  @if (searchFacade.loading$ | async) {
+    <div class="loading-state">
+      <nz-spin nzSize="large" nzTip="Searching movies..."></nz-spin>
+    </div>
+  }
+
+  @if ((searchFacade.loading$ | async) === false &&
+       (searchFacade.error$ | async) === null &&
+       queryControl.value === '') {
+    <div class="empty-state">
+      <div class="empty-icon">
+        <nz-icon nzType="play-square" nzTheme="outline" />
+      </div>
+      <h3>Discover Movies</h3>
+      <p>Type a movie title in the search box above to begin exploring.</p>
+    </div>
+  }
+
+  @if ((searchFacade.loading$ | async) === false &&
+       (searchFacade.error$ | async) === null &&
+       queryControl.value !== '' &&
+       ((searchFacade.movies$ | async)?.length === 0)) {
+    <div class="empty-state">
+      <div class="empty-icon">
+        <nz-icon nzType="search" nzTheme="outline" />
+      </div>
+      <h3>No Movies Found</h3>
+      <p>We couldn't find any movies matching "{{ queryControl.value }}". Try adjusting your filters.</p>
+    </div>
+  }
+
+  @if ((searchFacade.loading$ | async) === false &&
+       (searchFacade.error$ | async) === null &&
+       ((searchFacade.movies$ | async)?.length || 0) > 0) {
+    <div class="results-grid">
+      <div nz-row [nzGutter]="[20, 20]">
+        @for (movie of (searchFacade.movies$ | async); track movie.id) {
+          <div nz-col nzXs="24" nzSm="12" nzMd="8" nzLg="6">
+            <a [routerLink]="['/movie', movie.id]" class="movie-card-link">
+              <nz-card nzHoverable [nzBodyStyle]="{ padding: '16px' }" class="movie-card">
+                <div class="poster-container">
+                  @if (movie.posterPath) {
+                    <img [src]="movie.posterPath" [alt]="movie.title" class="poster-img" />
+                  } @else {
+                    <div class="poster-placeholder">
+                      <p>No Poster Available</p>
+                    </div>
+                  }
+                </div>
+                <div class="movie-info">
+                  <h4 class="movie-title" [title]="movie.title">{{ movie.title }}</h4>
+                  <div class="movie-meta">
+                    <span class="movie-year">{{ movie.releaseYear }}</span>
+                    @if (movie.rating > 0) {
+                      <div class="movie-rating">
+                        <nz-rate [ngModel]="movie.rating / 2" nzDisabled></nz-rate>
+                        <span class="rating-value">{{ movie.rating.toFixed(1) }}</span>
+                      </div>
+                    } @else {
+                    <span class="no-rating">No rating</span>
+                    }
+                  </div>
+                </div>
+              </nz-card>
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (searchFacade.hasMore$ | async) {
+      <div class="load-more-container">
+        <button
+          nz-button
+          nzType="primary"
+          [nzLoading]="searchFacade.loadingMore$ | async"
+          (click)="onLoadMore()"
+          class="load-more-btn"
+        >
+          Load More Movies
+        </button>
+      </div>
+    }
+  }
+</div>
